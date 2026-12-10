@@ -6,10 +6,12 @@ resource "aws_eks_cluster" "cluster" {
   }
 
   role_arn = aws_iam_role.cluster_role.arn
-  version  = var.version
+  version  = var.kubernetes_version
 
   vpc_config {
-    subnet_ids = var.subnet_ids
+    subnet_ids              = var.subnet_ids
+    endpoint_private_access = true
+    endpoint_public_access  = false
   }
 
   # Ensure that IAM Role permissions are created before and deleted
@@ -44,3 +46,33 @@ resource "aws_iam_role_policy_attachment" "cluster_AmazonEKSClusterPolicy" {
   role       = aws_iam_role.cluster_role.name
 }
 
+resource "aws_eks_fargate_profile" "fargate_profile" {
+  cluster_name           = aws_eks_cluster.cluster.name
+  fargate_profile_name   = "karpenter"
+  pod_execution_role_arn = aws_iam_role.role_karpenter.arn
+  subnet_ids             = var.subnet_ids
+
+  selector {
+    namespace = "karpenter"
+  }
+}
+
+resource "aws_iam_role" "role_karpenter" {
+  name = "eks-fargate-karpenter"
+
+  assume_role_policy = jsonencode({
+    Statement = [{
+      Action = "sts:AssumeRole"
+      Effect = "Allow"
+      Principal = {
+        Service = "eks-fargate-pods.amazonaws.com"
+      }
+    }]
+    Version = "2012-10-17"
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "AmazonEKSFargatePodExecutionRolePolicy" {
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEKSFargatePodExecutionRolePolicy"
+  role       = aws_iam_role.role_karpenter.name
+}

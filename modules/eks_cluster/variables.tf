@@ -9,7 +9,7 @@ variable "name" {
 
 }
 
-variable "version" {
+variable "kubernetes_version" {
   type        = string
   description = "Version of the Cluster"
 
