@@ -51,7 +51,7 @@ resource "aws_eks_fargate_profile" "fargate_profile" {
   fargate_profile_name   = "karpenter"
   pod_execution_role_arn = aws_iam_role.role_karpenter.arn
   subnet_ids             = var.subnet_ids
-
+  depends_on = [ aws_iam_role_policy_attachment.AmazonEKSFargatePodExecutionRolePolicy ]
   selector {
     namespace = "karpenter"
   }
@@ -70,6 +70,7 @@ resource "aws_iam_role" "role_karpenter" {
     }]
     Version = "2012-10-17"
   })
+
 }
 
 resource "aws_iam_role_policy_attachment" "AmazonEKSFargatePodExecutionRolePolicy" {

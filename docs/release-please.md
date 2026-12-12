@@ -7,7 +7,7 @@ tags:
   - github-actions
   - versionamento
 status: configuração local preparada
-updated: 2026-10-28
+updated: 2026-12-09
 ---
 
 # Release Please para módulos Terraform
@@ -16,6 +16,8 @@ Este guia explica como preparar releases deste repositório e consumir seus mód
 
 ## Estado atual do repositório
 
+Em 09/12/2026, a proposta de sync por release foi substituída pelo [root Terraform registry](../registry/README.md). Terraform cadastra os módulos, o Release Please publica tags e o HCP importa suas versões automaticamente. O [guia HCP](hcp-private-registry.md) registra o fluxo e a substituição; aplicação/importação reais continuam pendentes.
+
 O [workflow](../.github/workflows/release_please.yaml) executa em pushes para `main` e autentica com um token temporário de instalação do GitHub App. A action está fixada no SHA `45996ed1f6d02564a971a2fa1b5860e934307cf7` e consulta dois arquivos na raiz:
 
 | Arquivo | Para que serve |
@@ -23,11 +25,11 @@ O [workflow](../.github/workflows/release_please.yaml) executa em pushes para `m
 | [`.release-please-config.json`](../.release-please-config.json) | Define os módulos participantes e as regras de release |
 | [`.release-please-manifest.json`](../.release-please-manifest.json) | Registra as versões; começa vazio e será atualizado pelo Release Please |
 
-Estão cadastrados os 16 módulos com arquivos Terraform não vazios, com estratégia `terraform-module`, versões independentes e um PR de release agrupado. O componente corresponde ao nome do diretório; as tags seguem `<módulo>-v<versão>`, como `vpc-v0.1.0` e `security_group-v0.1.0`.
+Estão cadastrados 18 módulos na configuração atual, com estratégia `terraform-module`, versões independentes e um PR de release agrupado. O componente corresponde ao nome do diretório; as tags seguem `<módulo>-v<versão>`, como `vpc-v0.1.0` e `security_group-v0.1.0`.
 
 Os módulos participantes são `account_baseline`, `eks_access`, `eks_cluster`, `endpoint_gateway`, `endpoint_interface`, `load_balancer`, `load_balancer_listener`, `nat_gateway`, `permission_set`, `s3`, `security_group`, `security_group_egress_rule`, `security_group_ingress_rule`, `subnet`, `target_group` e `vpc`. Esse cadastro não atesta a prontidão funcional de cada módulo.
 
-`modules/config` permanece fora porque seu único arquivo Terraform está vazio. Cadastre-o quando tiver implementação para publicar.
+Além dos módulos listados acima, `config` e `role` estão cadastrados na configuração atual. Config já tem implementação e README; a descrição anterior de arquivo vazio correspondia à revisão de outubro.
 
 ### O que fazer no dia a dia
 
@@ -62,6 +64,8 @@ Uma tag identifica um commit do repositório inteiro. Por exemplo, `vpc-v1.2.3` 
 ## Preparação do workflow
 
 ### Exemplo para a estratégia atual
+
+O exemplo abaixo mostra a base de release; consulte o YAML vinculado para a configuração vigente. Não há chamada a um workflow de sync HCP: a integração VCS do registry acompanha as tags publicadas.
 
 O workflow usa o modo manifest. O nome oculto `.release-please-config.json` é informado explicitamente porque difere do nome padrão da ferramenta:
 
@@ -193,7 +197,7 @@ module "config" {
 }
 ```
 
-O arquivo local `modules/config/main.tf` está vazio nesta revisão. Esse segundo bloco exemplifica somente o endereço de consumo: Config não está cadastrado no manifest e não há implementação funcional de AWS Config nesse arquivo.
+O exemplo Config mantém o endereço Git como alternativa. Na revisão de dezembro, Config já tem implementação e está cadastrado no Release Please; preencher os inputs conforme seu [contrato](../modules/config/README.md).
 
 O runner de `terraform init` precisa de acesso Git ao repositório, inclusive quando privado. O token do App no workflow de release não é automaticamente disponibilizado ao consumidor; configure autenticação Git por HTTPS ou SSH no ambiente consumidor, sem inserir credenciais no `source`. [Autenticação das fontes Git](https://developer.hashicorp.com/terraform/language/block/module#github-repository).
 
@@ -225,7 +229,7 @@ Mantenha tags publicadas estáveis. Um `ref` apontando para `main` acompanha uma
 
 Versionar cada módulo exige uma configuração adicional; apenas mudar o escopo do commit não basta. No modo manifest deste repositório, `.release-please-config.json` declara os caminhos em `packages` e `.release-please-manifest.json` registra suas versões. A action passa a usar esses arquivos, sem o input `release-type` do exemplo simples. Componentes e prefixos de tags evitam colisões entre versões de módulos diferentes. [Manifest para monorepos](https://github.com/googleapis/release-please/blob/main/docs/manifest-releaser.md).
 
-O modo manifest está configurado para os 16 módulos listados no início do guia. `separate-pull-requests: false` agrupa a revisão, mantendo versões distintas. O consumidor usa o prefixo correspondente, por exemplo `//modules/vpc?ref=vpc-v1.2.3`. A tag continua apontando para um commit do repositório inteiro.
+O modo manifest está configurado para os 18 módulos identificados no início do guia. `separate-pull-requests: false` agrupa a revisão, mantendo versões distintas. O consumidor usa o prefixo correspondente, por exemplo `//modules/vpc?ref=vpc-v1.2.3`. A tag continua apontando para um commit do repositório inteiro.
 
 ## Diagnóstico e verificação
 

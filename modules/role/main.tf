@@ -22,7 +22,7 @@ resource "aws_iam_role" "role" {
 resource "aws_iam_policy" "policy" {
   count = length(var.statements) > 0 ? 1 : 0
 
-  name        = var.policy_name
+  name = "${var.role_name}-policy"
   description = var.policy_description
   path        = "/"
 
