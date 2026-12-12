@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/igor-platform-lab/terraform-modules/compare/role-v0.2.0...role-v0.3.0) (2026-12-12)
+
+
+### Features
+
+* **cluster:** version -&gt; cluster_version, variavel exclusiva do Terr… ([8c44247](https://github.com/igor-platform-lab/terraform-modules/commit/8c44247c31923a04726ee537d6141bb2a5e98d13))
+* **cluster:** version -&gt; cluster_version, variavel exclusiva do Terraform ([cf94967](https://github.com/igor-platform-lab/terraform-modules/commit/cf94967f1f06ae766f4e28f00139643fc95bc976))
+
 ## [0.2.0](https://github.com/igor-platform-lab/terraform-modules/compare/role-v0.1.0...role-v0.2.0) (2026-12-10)
 
 
