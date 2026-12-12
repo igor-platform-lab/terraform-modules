@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/igor-platform-lab/terraform-modules/compare/eks_cluster-v0.3.0...eks_cluster-v0.4.0) (2026-12-12)
+
+
+### Features
+
+* **eks:** cluster output ([ee39e42](https://github.com/igor-platform-lab/terraform-modules/commit/ee39e422ba0be8a5d5acff28db16202ce26d3b63))
+* **eks:** cluster output ([e90e610](https://github.com/igor-platform-lab/terraform-modules/commit/e90e6108916de0c24bda5460f8c5192dc69f1083))
+
 ## [0.3.0](https://github.com/igor-platform-lab/terraform-modules/compare/eks_cluster-v0.2.0...eks_cluster-v0.3.0) (2026-12-12)
 
 
