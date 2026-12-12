@@ -6,6 +6,10 @@ O contrato do módulo de IAM Identity Center está em [permission_set](modules/p
 
 O contrato da regra organizacional do AWS Config está em [config](modules/config/README.md).
 
+O contrato de roles IAM está em [role](modules/role/README.md), com confiança por serviço ou role, path e policies gerenciadas.
+
+O [root registry](registry/README.md) cadastra os módulos no HCP Terraform Private Registry; o HCP importa as versões pelas tags publicadas pelo Release Please.
+
 ## Licença e uso
 
 Copyright (c) 2026 IgorPeli. Todos os direitos reservados. O código e a documentação de autoria do titular não são disponibilizados sob licença open source; sua reutilização exige autorização prévia por escrito, ressalvados os direitos legais e os previstos nos Termos de Serviço do GitHub. Consulte o [aviso de direitos reservados](LICENSE.md).

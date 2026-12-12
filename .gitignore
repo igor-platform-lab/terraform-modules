@@ -1,0 +1,21 @@
+# Cache e providers baixados pelo Terraform
+.terraform/
+
+# Estado local e arquivos de bloqueio do estado
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Planos salvos e logs de falha
+tfplan
+*.tfplan
+crash.log
+crash.*.log
+
+# Configurações locais do Terraform
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
